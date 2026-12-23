@@ -2,7 +2,7 @@
 
 A university assignment that marks which pixels of an aerial image are forest. It compares a U-Net with a ResNet50 encoder trained from scratch with one that starts from ImageNet weights.
 
-**More:** https://portfolio-zeta-flame-50.vercel.app/projects/forest-segmentation
+**More:** https://m-abdullah-ab.vercel.app/projects/forest-segmentation
 
 ![Saved output of the notebook](output.png)
 
