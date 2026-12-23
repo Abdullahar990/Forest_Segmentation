@@ -17,9 +17,16 @@ A recall of 1.000 with precision equal to accuracy means the transfer model mark
 
 ## Run it
 
-Open `22L_6836_DL_Assignment_2.ipynb` in Google Colab with a GPU. It downloads the Kaggle dataset `quadeer15sh/augmented-forest-segmentation`.
+Open `22L_6836_DL_Assignment_2.ipynb` in Google Colab with a GPU. `requirements.txt` lists the packages it imports.
+
+- Dataset: Kaggle `quadeer15sh/augmented-forest-segmentation`. The notebook reads `meta_data.csv`, `images/` and `masks/` from `/content/Forest Segmented/`.
+- Weights: ResNet50 ImageNet weights are downloaded by Keras. Training writes `segmentation_model.h5` and `segmentation_model_transfer.h5` to `/content/`.
 
 ## Limits
 
 - The trained weights are not in the repo.
 - The scratch model overfits: training accuracy 0.961, validation 0.774.
+- The likely cause of the failed transfer run is missing ImageNet preprocessing: images are scaled to 0-1, but the pretrained ResNet50 expects `tf.keras.applications.resnet50.preprocess_input` on 0-255 values. This was not tested.
+- The black "Transfer Model Prediction" panels in the saved image are not empty masks. Every pixel was predicted as forest, and the plot scaled that single value to black.
+- The saved table and image come from the old code. It could truncate mask values just under 1 to 0 when computing the metrics, and it had the plot scaling above. Both are fixed but not re-run.
+- GitHub Actions only checks that the code cells are valid Python (`pytest`). It does not run them.
